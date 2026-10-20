@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TheMakers — Creative + Technology Studio Website
 
-## Getting Started
+This repository contains the complete, production-ready website for **TheMakers** (`https://themakers.studio`), built with Next.js 14 (App Router), TypeScript, Tailwind CSS, Framer Motion, and Lenis smooth scrolling.
 
-First, run the development server:
+---
+
+## 1. Tech Stack & Architecture
+
+- **Framework**: Next.js 14+ (App Router, TypeScript strict mode)
+- **Styling**: Tailwind CSS v3 with CSS variables and custom utility tokens
+- **Animations**: `framer-motion` (Hardware-accelerated GPU transitions, spring physics)
+- **Smooth Scroll**: `lenis` (Inertial smooth scrolling engine)
+- **Form Validation**: `zod` schema validation via Next.js Route Handler (`/api/contact`)
+- **Single Responsive DOM**: 100% single DOM subtree architecture (zero duplicated mobile subtrees, targeting 95+ Lighthouse performance)
+
+---
+
+## 2. Getting Started
+
+### Installation & Development Server
 
 ```bash
+# Navigate into the project folder
+cd themakers-site
+
+# Install dependencies
+npm install
+
+# Run the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Building for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Verify TypeScript and static prerendering
+npm run build
 
-## Learn More
+# Start production server
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 3. How to Swap the Accent Color in One Place
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The brand accent color is derived from the monochrome logo wordmark and defined as a CSS variable in `src/app/globals.css`:
 
-## Deploy on Vercel
+```css
+:root {
+  /* Logo-Derived Primary Accent Color (Electric Cyan) */
+  --accent: #38BDF8;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --accent-glow: rgba(56, 189, 248, 0.35);
+}
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+To swap the accent color across the entire website (buttons, borders, highlights, hover effects), simply change `--accent` in `src/app/globals.css`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 4. How to Edit Website Content
+
+All copy, client data, services, case studies, pricing plans, and FAQs are decoupled into typed data files in `src/content/`:
+
+- **Site Information & Contact**: `src/content/site.ts`
+- **6 Core Services**: `src/content/services.ts`
+- **Case Studies / Works**: `src/content/works.ts`
+- **Pricing Plans (INR Dynamic Rates)**: `src/content/pricing.ts`
+- **Client Testimonials**: `src/content/testimonials.ts`
+- **FAQ Accordion Questions**: `src/content/faq.ts`
+- **Blog Articles**: `src/content/blog.ts`
+- **Comparison Table**: `src/content/comparison.ts`
+
+---
+
+## 5. Pre-Launch Gate & Placeholder Audit
+
+Every sample entry carries `isPlaceholder: true` and displays a dev-only `SAMPLE` badge in the UI.
+
+Before deploying to production, run the pre-launch audit check:
+
+```bash
+npm run check:placeholders
+```
+
+This script will scan your content files and alert you if any sample data remains.
+
+### PRE-LAUNCH CHECKLIST:
+- [ ] Update contact email, phone, and address in `src/content/site.ts`.
+- [ ] Replace sample case studies in `src/content/works.ts` with real client work.
+- [ ] Set `isPlaceholder: false` on active case studies, testimonials, and blog posts.
+- [ ] Configure real email provider API keys (e.g., Resend, SendGrid) in `src/app/api/contact/route.ts`.
+- [ ] Replace default Open Graph image at `public/brand/og-image.png`.
