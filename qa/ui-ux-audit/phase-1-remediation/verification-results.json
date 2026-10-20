@@ -1,0 +1,236 @@
+{
+  "timestamp": "2026-10-20T21:08:25.122Z",
+  "markdownVerification": {
+    "pawfeeCheck": {
+      "containerFound": true,
+      "hasRawHashes": false,
+      "h2Count": 1,
+      "h3Count": 3,
+      "liCount": 5,
+      "firstHeadingText": "The Pawfee House Digital Experience"
+    },
+    "blogCheck": {
+      "containerFound": true,
+      "hasRawHashes": false,
+      "h2Count": 1,
+      "h3Count": 2,
+      "liCount": 3,
+      "firstHeadingText": "Slow Design: Why Rushing Product Execution Kills Creativity"
+    }
+  },
+  "contactFormVerification": {
+    "formAudit": {
+      "formFound": true,
+      "fieldCount": 6,
+      "allHaveId": true,
+      "allHaveName": true,
+      "allHaveLabel": true,
+      "details": [
+        {
+          "id": "contact-name",
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "hasMatchingLabel": true,
+          "labelText": "YOUR NAME *"
+        },
+        {
+          "id": "contact-email",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "hasMatchingLabel": true,
+          "labelText": "EMAIL ADDRESS *"
+        },
+        {
+          "id": "contact-company",
+          "name": "company",
+          "type": "text",
+          "required": false,
+          "hasMatchingLabel": true,
+          "labelText": "COMPANY / ORGANIZATION"
+        },
+        {
+          "id": "contact-service",
+          "name": "service",
+          "type": "select-one",
+          "required": false,
+          "hasMatchingLabel": true,
+          "labelText": "SERVICE INTEREST *"
+        },
+        {
+          "id": "contact-budget",
+          "name": "budget",
+          "type": "select-one",
+          "required": false,
+          "hasMatchingLabel": true,
+          "labelText": "ESTIMATED BUDGET RANGE *"
+        },
+        {
+          "id": "contact-message",
+          "name": "message",
+          "type": "textarea",
+          "required": true,
+          "hasMatchingLabel": true,
+          "labelText": "PROJECT MESSAGE / DETAILS *"
+        }
+      ]
+    },
+    "submissionSuccess": true
+  },
+  "overflowVerification": {
+    "compact_375x812": {
+      "/": {
+        "scrollWidth": 375,
+        "winWidth": 375,
+        "bodyWidth": 375,
+        "hasOverflow": false
+      },
+      "/pricing": {
+        "scrollWidth": 375,
+        "winWidth": 375,
+        "bodyWidth": 375,
+        "hasOverflow": false
+      },
+      "/contact": {
+        "scrollWidth": 375,
+        "winWidth": 375,
+        "bodyWidth": 375,
+        "hasOverflow": false
+      },
+      "/works": {
+        "scrollWidth": 375,
+        "winWidth": 375,
+        "bodyWidth": 375,
+        "hasOverflow": false
+      }
+    },
+    "mobile_390x844": {
+      "/": {
+        "scrollWidth": 390,
+        "winWidth": 390,
+        "bodyWidth": 390,
+        "hasOverflow": false
+      },
+      "/pricing": {
+        "scrollWidth": 390,
+        "winWidth": 390,
+        "bodyWidth": 390,
+        "hasOverflow": false
+      },
+      "/contact": {
+        "scrollWidth": 390,
+        "winWidth": 390,
+        "bodyWidth": 390,
+        "hasOverflow": false
+      },
+      "/works": {
+        "scrollWidth": 390,
+        "winWidth": 390,
+        "bodyWidth": 390,
+        "hasOverflow": false
+      }
+    },
+    "desktop_1440x900": {
+      "/": {
+        "scrollWidth": 1440,
+        "winWidth": 1440,
+        "bodyWidth": 1440,
+        "hasOverflow": false
+      },
+      "/pricing": {
+        "scrollWidth": 1440,
+        "winWidth": 1440,
+        "bodyWidth": 1440,
+        "hasOverflow": false
+      },
+      "/contact": {
+        "scrollWidth": 1440,
+        "winWidth": 1440,
+        "bodyWidth": 1440,
+        "hasOverflow": false
+      },
+      "/works": {
+        "scrollWidth": 1440,
+        "winWidth": 1440,
+        "bodyWidth": 1440,
+        "hasOverflow": false
+      }
+    }
+  },
+  "contrastVerification": [
+    {
+      "name": "Hero Eyebrow (#474747 on white card)",
+      "color": "rgb(71, 71, 71)",
+      "contrastRatio": "9.29:1",
+      "passesWCAGAA": true
+    },
+    {
+      "name": "Hero Subtext (#404040 on white card)",
+      "color": "rgb(64, 64, 64)",
+      "contrastRatio": "10.37:1",
+      "passesWCAGAA": true
+    },
+    {
+      "name": "Services Grid Numbers (#525252 on white)",
+      "color": "rgb(82, 82, 82)",
+      "contrastRatio": "7.81:1",
+      "passesWCAGAA": true
+    },
+    {
+      "name": "Statement Section Text (#A3A3A3 on black)",
+      "color": "rgb(163, 163, 163)",
+      "contrastRatio": "8.33:1",
+      "passesWCAGAA": true
+    },
+    {
+      "name": "Footer Muted Text (white/60 on #050505)",
+      "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.6)",
+      "contrastRatio": "20.38:1",
+      "passesWCAGAA": true
+    }
+  ],
+  "cookieBannerVerification": {
+    "cookieInfo": {
+      "bannerFound": true,
+      "height": 150,
+      "width": 375,
+      "bottomOffset": 0,
+      "percentOfScreenHeight": "18.4%"
+    },
+    "dismissedAfterClick": true
+  },
+  "touchTargetVerification": {
+    "hamburgerSize": {
+      "width": 44,
+      "height": 44
+    },
+    "mobileMenuLinks": [
+      {
+        "text": "Works",
+        "width": 342,
+        "height": 44
+      },
+      {
+        "text": "Process",
+        "width": 342,
+        "height": 44
+      },
+      {
+        "text": "Pricing",
+        "width": 342,
+        "height": 44
+      },
+      {
+        "text": "Company",
+        "width": 342,
+        "height": 44
+      },
+      {
+        "text": "FAQ",
+        "width": 342,
+        "height": 44
+      }
+    ]
+  }
+}

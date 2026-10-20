@@ -1,0 +1,384 @@
+{
+  "timestamp": "2026-10-20T21:30:15.579Z",
+  "tests": {
+    "marqueeFix": {
+      "marqueeFound": true,
+      "totalTrackCards": 12,
+      "uniqueShowcaseCards": [
+        "Anek Saree Luxury Storefront",
+        "The Pawfee House Café & Boutique",
+        "Zaeh Fine Jewellery 3D Store",
+        "Flowdesk AI Automation Engine",
+        "Urbané Minimalist Retail",
+        "TheMakers Engineering Platform"
+      ],
+      "realImagesRendered": 8,
+      "marqueeStyle": "--marquee-speed:22s",
+      "speedSeconds": 22,
+      "pauseOnHoverAndFocusSupported": true,
+      "hasBrokenImages": false
+    },
+    "onboardingJourney": {
+      "dualTabSwitcherPresent": true,
+      "discoveryCallTabWorking": true,
+      "discoveryCallBookingConfirmed": true,
+      "pricingPrefillWorking": true,
+      "budgetSelected": "₹65,000/mo Subscription",
+      "serviceSelected": "Monthly Support Subscription"
+    },
+    "routeResilience": {
+      "statusCode": 404,
+      "headingText": "Lost in the Canvas?",
+      "hasHelpfulPathways": true,
+      "returnHomeLinkPresent": true
+    }
+  },
+  "measurements": {
+    "routeNavigationTimings": {
+      "/": "217ms",
+      "/pricing": "282ms",
+      "/contact": "185ms",
+      "/works": "163ms",
+      "/services": "133ms"
+    }
+  },
+  "contrastAudit": [
+    {
+      "element": "Pricing Section Title",
+      "bg": "#F8FAFC (Light)",
+      "textColor": "rgb(15, 23, 42)",
+      "ratio": "17.06:1",
+      "passesWCAGAA": true
+    },
+    {
+      "element": "Pricing Section Subtitle",
+      "bg": "#F8FAFC (Light)",
+      "textColor": "rgb(51, 65, 85)",
+      "ratio": "9.90:1",
+      "passesWCAGAA": true
+    },
+    {
+      "element": "Process Queue Section Title",
+      "bg": "#F1F5F9 (Light)",
+      "textColor": "rgb(15, 23, 42)",
+      "ratio": "16.30:1",
+      "passesWCAGAA": true
+    }
+  ],
+  "overflowReport": {
+    "desktop_1440x900": {
+      "/": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "hasOverflow": false
+      },
+      "/pricing": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "hasOverflow": false
+      },
+      "/contact": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "hasOverflow": false
+      },
+      "/works": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "hasOverflow": false
+      },
+      "/services": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "hasOverflow": false
+      }
+    },
+    "tablet_landscape_1024x768": {
+      "/": {
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "hasOverflow": false
+      },
+      "/pricing": {
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "hasOverflow": false
+      },
+      "/contact": {
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "hasOverflow": false
+      },
+      "/works": {
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "hasOverflow": false
+      },
+      "/services": {
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "hasOverflow": false
+      }
+    },
+    "tablet_portrait_768x1024": {
+      "/": {
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "hasOverflow": false
+      },
+      "/pricing": {
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "hasOverflow": false
+      },
+      "/contact": {
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "hasOverflow": false
+      },
+      "/works": {
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "hasOverflow": false
+      },
+      "/services": {
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "hasOverflow": false
+      }
+    },
+    "mobile_modern_390x844": {
+      "/": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "hasOverflow": false
+      },
+      "/pricing": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "hasOverflow": false
+      },
+      "/contact": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "hasOverflow": false
+      },
+      "/works": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "hasOverflow": false
+      },
+      "/services": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "hasOverflow": false
+      }
+    },
+    "mobile_compact_375x812": {
+      "/": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "hasOverflow": false
+      },
+      "/pricing": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "hasOverflow": false
+      },
+      "/contact": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "hasOverflow": false
+      },
+      "/works": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "hasOverflow": false
+      },
+      "/services": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "hasOverflow": false
+      }
+    },
+    "mobile_small_360x780": {
+      "/": {
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "hasOverflow": false
+      },
+      "/pricing": {
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "hasOverflow": false
+      },
+      "/contact": {
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "hasOverflow": false
+      },
+      "/works": {
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "hasOverflow": false
+      },
+      "/services": {
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "hasOverflow": false
+      }
+    }
+  },
+  "interactiveControls": [
+    {
+      "type": "link",
+      "text": "",
+      "href": "/",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "Works",
+      "href": "/works",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "Design Subscription\nNEW",
+      "href": "/pricing",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "Process",
+      "href": "/process",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "Company",
+      "href": "/about",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "Let's Talk",
+      "href": "/contact",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "Contact now",
+      "href": "/contact",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "Works",
+      "href": "/works",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "Explore Studio Access",
+      "href": "/pricing",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "STUDIO SPECULATIVE BUILD\nAnek ",
+      "href": "/works/anek-saree",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "SPECULATIVE BUILD\nAnek Saree L",
+      "href": "/works/anek-saree",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "🐾 Café + Boutique\nJaipur\n🐾 ☕",
+      "href": "/works/the-pawfee-house",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "SPECULATIVE BUILD\nZaeh Fine Je",
+      "href": "/works/zaeh-jewellery",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "FLOWDESK_AI\nActive\n⚡ Active Pi",
+      "href": "/services/ai-workflow-automation",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "SPECULATIVE BUILD\nUrbané Minim",
+      "href": "/works/urbane-clothing",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "STUDIO PLATFORM\nTheMakers Engi",
+      "href": "/services/web-development",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "SPECULATIVE BUILD\nAnek Saree L",
+      "href": "/works/anek-saree",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "🐾 Café + Boutique\nJaipur\n🐾 ☕",
+      "href": "/works/the-pawfee-house",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "SPECULATIVE BUILD\nZaeh Fine Je",
+      "href": "/works/zaeh-jewellery",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "FLOWDESK_AI\nActive\n⚡ Active Pi",
+      "href": "/services/ai-workflow-automation",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "SPECULATIVE BUILD\nUrbané Minim",
+      "href": "/works/urbane-clothing",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "STUDIO PLATFORM\nTheMakers Engi",
+      "href": "/services/web-development",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "All Projects",
+      "href": "/works",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "View Case",
+      "href": "/works/the-pawfee-house",
+      "isDeadLink": false
+    },
+    {
+      "type": "link",
+      "text": "The Pawfee House\nCOMMISSIONED ",
+      "href": "/works/the-pawfee-house",
+      "isDeadLink": false
+    }
+  ]
+}

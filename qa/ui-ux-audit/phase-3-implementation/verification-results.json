@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-10-20T21:09:49.900Z",
+  "tests": {
+    "heroDesktop": {
+      "eyebrowTextVisible": true,
+      "h1Content": "Design & engineering partner for ambitious AI, SaaS, and web platforms.",
+      "subtextVisible": true,
+      "dribbbleSvgPresent": true,
+      "hasBasketballEmoji": false,
+      "studioAccessCardVisible": true,
+      "studioAccessHeadingVisible": true,
+      "showcaseCardVisible": true,
+      "anekCardLinkCount": 5,
+      "consoleErrors": []
+    },
+    "statementSection": {
+      "engineeringCopyVisible": true
+    },
+    "portfolioTaxonomy": {
+      "commissionedBadgesOnWorksPage": 1,
+      "speculativeBadgesOnWorksPage": 4,
+      "sampleBadgesCount": 0,
+      "anekDetailSpeculativeVisible": true,
+      "anekDetailSampleCount": 0,
+      "pawfeeDetailCommissionedVisible": true
+    },
+    "horizontalOverflow375": {
+      "/": {
+        "scrollWidth": 375,
+        "winWidth": 375,
+        "bodyWidth": 375,
+        "hasOverflow": false
+      },
+      "/works": {
+        "scrollWidth": 375,
+        "winWidth": 375,
+        "bodyWidth": 375,
+        "hasOverflow": false
+      },
+      "/works/the-pawfee-house": {
+        "scrollWidth": 375,
+        "winWidth": 375,
+        "bodyWidth": 375,
+        "hasOverflow": false
+      },
+      "/works/anek-saree": {
+        "scrollWidth": 375,
+        "winWidth": 375,
+        "bodyWidth": 375,
+        "hasOverflow": false
+      }
+    }
+  }
+}
