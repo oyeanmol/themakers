@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 80" width="400" height="80" fill="none">
+  <!-- TheMakers Wordmark Logo (Light version for dark backgrounds) -->
+  <text x="10" y="58" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="54" letter-spacing="-1.5">
+    <tspan font-weight="200" fill="#FFFFFF">The</tspan><tspan font-weight="900" fill="#FFFFFF">Makers</tspan>
+  </text>
+  <!-- Accent indicator dot -->
+  <circle cx="365" cy="48" r="5" fill="#38BDF8" />
+</svg>
