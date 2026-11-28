@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   AlertCircle,
   Mail,
-  MapPin,
   Phone,
   Calendar,
   Clock,
@@ -32,21 +31,33 @@ function ContactPageContent() {
   // Project Brief Form State
   const [formData, setFormData] = useState(() => {
     let service = "Web Development";
-    let budget = "₹50,000 - ₹1,50,000";
+    let budget = "₹30,000 - ₹50,000";
     let message = "";
 
-    if (initialPlan === "essential") {
-      service = "Monthly Support Subscription";
-      budget = "₹35,000/mo Subscription";
-      message = "Interested in getting started with the Essential Design & Engineering subscription tier.";
-    } else if (initialPlan === "priority") {
-      service = "Monthly Support Subscription";
-      budget = "₹65,000/mo Subscription";
-      message = "Interested in getting started with the Priority Design & Engineering subscription tier.";
-    } else if (initialPlan === "scale") {
-      service = "SaaS Development";
-      budget = "₹1,50,000 - ₹3,00,000";
-      message = "Interested in a custom quote for large-scale enterprise development.";
+    if (initialPlan === "starter") {
+      service = "Starter Website";
+      budget = "₹10,000 - ₹25,000";
+      message = "Hi TheMakers team, I would like to get started with the Starter Website package (₹10,000 / $120).";
+    } else if (initialPlan === "business") {
+      service = "Business Development";
+      budget = "₹30,000 - ₹45,000";
+      message = "Hi TheMakers team, I would like to get started with the Business Development package (₹30,000 / $360).";
+    } else if (initialPlan === "advanced") {
+      service = "Advance Digital Experience";
+      budget = "₹50,000 - ₹80,000";
+      message = "Hi TheMakers team, I would like to get started with the Advance Digital Experience package (₹50,000 / $600).";
+    } else if (initialPlan === "custom") {
+      service = "Web Applications & E-Commerce";
+      budget = "₹50,000 - ₹1,50,000+";
+      message = "Hi TheMakers team, I would like to request a discovery scoping session and custom quote.";
+    } else if (initialPlan === "starter-care") {
+      service = "Website Care & Retainer";
+      budget = "₹5,000 - ₹7,000";
+      message = "Hi TheMakers team, I am interested in the Starter Care ongoing maintenance plan (₹5,000/mo or ₹7,000/quarter).";
+    } else if (initialPlan === "growth-care") {
+      service = "Website Care & Retainer";
+      budget = "₹10,000 - ₹15,000";
+      message = "Hi TheMakers team, I am interested in the Growth Care ongoing maintenance plan (₹10,000/mo or ₹15,000/quarter).";
     } else if (initialService) {
       service = initialService;
     }
@@ -224,23 +235,35 @@ function ContactPageContent() {
                 <div>
                   <div className="text-xs font-mono text-white/40 uppercase">Direct Desk & WhatsApp</div>
                   <a
-                    href={`https://wa.me/919876543210?text=Hi%20TheMakers%20team%2C%20I%20would%20like%20to%20discuss%20a%20project`}
+                    href={siteConfig.contact.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-medium hover:text-[#38BDF8] transition-colors block focus-visible:ring-1 focus-visible:ring-[#38BDF8] outline-none rounded"
                   >
-                    {siteConfig.contact.phone} <span className="text-[11px] text-emerald-400 font-mono">(WhatsApp Available)</span>
+                    {siteConfig.contact.phoneDisplay} <span className="text-[11px] text-emerald-400 font-mono">(WhatsApp Available)</span>
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 text-sm text-white/80">
-                <div className="p-2.5 rounded-xl bg-[#38BDF8]/10 text-[#38BDF8] shrink-0">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-mono text-white/40 uppercase">Studio Location</div>
-                  <div className="font-medium">{siteConfig.contact.address}</div>
+              <div className="pt-2 border-t border-white/10">
+                <div className="text-xs font-mono text-white/40 uppercase mb-2">Verified Social Channels</div>
+                <div className="flex flex-wrap items-center gap-3 text-xs">
+                  <a
+                    href={siteConfig.socials.instagram.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/80 hover:text-[#38BDF8] transition-colors"
+                  >
+                    Instagram ({siteConfig.socials.instagram.username})
+                  </a>
+                  <a
+                    href={siteConfig.socials.facebook.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/80 hover:text-[#38BDF8] transition-colors"
+                  >
+                    Facebook ({siteConfig.socials.facebook.username})
+                  </a>
                 </div>
               </div>
             </div>
@@ -295,7 +318,7 @@ function ContactPageContent() {
 
                 <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <a
-                    href="https://wa.me/919876543210?text=Hi%20TheMakers%20team%2C%20I%20just%20submitted%20an%20inquiry%20via%20the%20website"
+                    href={siteConfig.contact.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-semibold hover:bg-emerald-500/30 transition-colors inline-flex items-center justify-center gap-2"
@@ -435,7 +458,7 @@ function ContactPageContent() {
                     id="call-phone"
                     name="phone"
                     type="tel"
-                    placeholder="+91 98765 43210 (Optional)"
+                    placeholder="+91 80003 48124 (Optional)"
                     value={callData.phone}
                     onChange={(e) => setCallData({ ...callData, phone: e.target.value })}
                     className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:border-[#38BDF8] focus:outline-none transition-colors"
@@ -556,13 +579,15 @@ function ContactPageContent() {
                       onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-[#0a0a0a] border border-white/10 text-white text-sm focus:border-[#38BDF8] focus:outline-none transition-colors"
                     >
-                      <option value="Web Development">Web Development</option>
+                      <option value="Starter Website">Starter Website (₹10,000 / $120)</option>
+                      <option value="Business Development">Business Development (₹30,000 / $360)</option>
+                      <option value="Advance Digital Experience">Advance Digital Experience (₹50,000 / $600)</option>
+                      <option value="Web Applications & E-Commerce">Web Applications & E-Commerce</option>
+                      <option value="UI/UX Design">UI/UX Design & Prototyping</option>
                       <option value="Mobile App Development">Mobile App Development</option>
-                      <option value="UI/UX Design">UI/UX Design</option>
-                      <option value="SaaS Development">SaaS Development</option>
                       <option value="AI & Workflow Automation">AI & Workflow Automation</option>
-                      <option value="Brand Identity">Brand Identity</option>
-                      <option value="Monthly Support Subscription">Monthly Support Subscription</option>
+                      <option value="Brand Identity">Brand Identity System</option>
+                      <option value="Website Care & Retainer">Website Care & Retainer Plan</option>
                     </select>
                   </div>
                 </div>
@@ -578,11 +603,12 @@ function ContactPageContent() {
                     onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                     className="w-full px-4 py-3 rounded-xl bg-[#0a0a0a] border border-white/10 text-white text-sm focus:border-[#38BDF8] focus:outline-none transition-colors"
                   >
-                    <option value="₹25,000 - ₹50,000">₹25,000 - ₹50,000 (Small Project)</option>
-                    <option value="₹50,000 - ₹1,50,000">₹50,000 - ₹1,50,000 (Standard Website / Branding)</option>
-                    <option value="₹1,50,000 - ₹3,00,000">₹1,50,000 - ₹3,00,000 (Complex Web / SaaS App)</option>
-                    <option value="₹35,000/mo Subscription">₹35,000/mo (Essential Subscription)</option>
-                    <option value="₹65,000/mo Subscription">₹65,000/mo (Priority Subscription)</option>
+                    <option value="₹10,000 - ₹25,000">₹10,000 - ₹25,000 (Starter One-Page Website)</option>
+                    <option value="₹30,000 - ₹45,000">₹30,000 - ₹45,000 (Business Development)</option>
+                    <option value="₹50,000 - ₹80,000">₹50,000 - ₹80,000 (Advance Digital Experience)</option>
+                    <option value="₹50,000 - ₹1,50,000+">₹50,000 - ₹1,50,000+ (Web App / E-Commerce)</option>
+                    <option value="₹5,000 - ₹15,000">₹5,000 - ₹15,000 (Care & Retainer Plan)</option>
+                    <option value="Custom Scope / Enterprise">Custom Scope / Enterprise Discovery</option>
                   </select>
                 </div>
 

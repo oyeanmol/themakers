@@ -6,10 +6,11 @@ This folder contains owner-provided project images and video assets used across 
 
 | Filename | Purpose / Slot | Recommended Dimensions | Format |
 |---|---|---|---|
-| `owner-hero-concept.png` | Hero Wall Ticker Slot 1 & FitSprint Case Study | `1920x1080px` | PNG |
-| `owner-anek-saree.jpg` | Hero Wall Ticker Slot 2 & Kala Studio Case Study | `1920x1080px` | JPG |
-| `owner-zaeh-jewellery.png` | Hero Wall Ticker Slot 3 & LedgerLite Case Study | `1920x1080px` | PNG |
-| `owner-urbane-clothing.png` | Hero Wall Ticker Slot 4 & Nova Retail Case Study | `1920x1080px` | PNG |
+| `owner-hero-concept.png` | Hero Wall Ticker Slot 1 & Anek Saree Case Study | `1920x1080px` | PNG |
+| `pawfeehouse-showcase.png` | Hero Wall Ticker Slot 2 & Pawfee House Case Study | `1920x1080px` | PNG |
+| `owner-urbane-clothing.png` | Hero Wall Ticker Slot 3 & Urbane Clothing Case Study | `1920x1080px` | PNG |
+| `flowdesk-ai-automation.png` | Hero Wall Ticker Slot 4 & Flowdesk AI Case Study | `1920x1080px` | PNG |
+| `themakers-engineering-platform.png` | Hero Wall Ticker Slot 5 & Engineering Platform | `1920x1080px` | PNG |
 
 ## Asset Guidelines for New Media
 

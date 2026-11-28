@@ -85,3 +85,42 @@ export const accordionIconVariants: Variants = {
     transition: { duration: 0.35, ease: EASING_STANDARD },
   },
 };
+
+// Refined Typography Entrance Animations
+export const textHeadingRevealVariants: Variants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.65,
+      ease: EASING_EMPHASIZED,
+    },
+  },
+};
+
+export const textParagraphRevealVariants: Variants = {
+  hidden: { opacity: 0, y: 14 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      delay: 0.1,
+      ease: EASING_STANDARD,
+    },
+  },
+};
+
+export const textLabelRevealVariants: Variants = {
+  hidden: { opacity: 0, y: 8 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.45,
+      ease: EASING_STANDARD,
+    },
+  },
+};
+

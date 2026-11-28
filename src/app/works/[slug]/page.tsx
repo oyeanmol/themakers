@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { worksData } from "@/content/works";
 import { TextRollButton } from "@/components/ui/TextRollButton";
-import { PlaceholderBadge } from "@/components/ui/PlaceholderBadge";
 import { CodedProjectMockup } from "@/components/visuals/CodedProjectMockup";
 import { MarkdownRenderer } from "@/components/ui/MarkdownRenderer";
 import { ArrowLeft } from "lucide-react";
@@ -41,14 +40,27 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
           <span>Back to All Works</span>
         </Link>
 
-        <div className="flex items-center gap-3 mb-4">
-          <span className="px-3 py-1 rounded-full text-xs font-mono bg-[#38BDF8]/20 text-[#38BDF8] border border-[#38BDF8]/30">
-            {project.category}
-          </span>
-          {project.isPlaceholder ? (
-            <PlaceholderBadge variant="speculative" label="STUDIO SPECULATIVE BUILD" />
-          ) : (
-            <PlaceholderBadge variant="commissioned" label="COMMISSIONED CLIENT WORK" />
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10">
+          <div className="flex items-center gap-3 text-xs">
+            <span className="font-semibold text-white tracking-wide">
+              {project.client}
+            </span>
+            <span className="text-white/30">•</span>
+            <span className="text-[#38BDF8] font-medium">
+              {project.category}
+            </span>
+          </div>
+
+          {project.externalUrl && (
+            <a
+              href={project.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-white/70 hover:text-white transition-colors inline-flex items-center gap-1.5"
+            >
+              <span>{project.externalUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+              <span className="text-[#38BDF8]">↗</span>
+            </a>
           )}
         </div>
 

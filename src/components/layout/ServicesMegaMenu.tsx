@@ -3,7 +3,7 @@
 import React, { useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { megaMenuData } from "@/content/megaMenuData";
 
 interface ServicesMegaMenuProps {
@@ -19,7 +19,7 @@ export const ServicesMegaMenu: React.FC<ServicesMegaMenuProps> = ({
   onMouseEnter,
   onMouseLeave,
 }) => {
-  // Listen for Escape key press to close menu
+  // Listen for Escape key press to close menu and return focus
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -33,188 +33,197 @@ export const ServicesMegaMenu: React.FC<ServicesMegaMenuProps> = ({
 
   if (!isOpen) return null;
 
-  // Stagger animation variants
-  const containerVariants = {
-    hidden: { opacity: 0, y: -12 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.25,
-        ease: [0.16, 1, 0.3, 1] as const,
-        staggerChildren: 0.05,
-      },
-    },
-    exit: {
-      opacity: 0,
-      y: -12,
-      transition: {
-        duration: 0.18,
-        ease: [0.16, 1, 0.3, 1] as const,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 8 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.2 } },
-  };
-
   return (
     <motion.div
       id="services-mega-menu"
       role="region"
       aria-label="Services Navigation Menu"
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      exit="exit"
+      initial={{ opacity: 0, y: -8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -6 }}
+      transition={{ duration: 0.18, ease: "easeOut" }}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-      className="absolute top-full left-0 right-0 w-full z-50 bg-[#08090C]/95 backdrop-blur-2xl border-b border-white/10 shadow-2xl overflow-hidden"
+      className="absolute top-full left-0 right-0 w-full z-50 bg-[#000000] border-b border-white/10 shadow-[0_30px_60px_rgba(0,0,0,0.9)] overflow-hidden"
     >
-      {/* Decorative subtle background grid glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_0%,rgba(56,189,248,0.06),transparent_50%)] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4 relative z-10">
-        {/* Main Content Area: 4 Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-          {megaMenuData.categories.map((cat, idx) => (
-            <motion.div
-              key={cat.title}
-              variants={itemVariants}
-              className={`flex flex-col gap-4 ${
-                idx < 3 ? "lg:border-r lg:border-white/10 lg:pr-6 xl:pr-8" : ""
+      {/* Main 4-Column Content Area */}
+      <div className="w-full max-w-[1536px] mx-auto px-6 sm:px-10 lg:px-12 py-8 sm:py-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_0.84fr] gap-8 lg:gap-8 xl:gap-10 items-stretch">
+          
+          {/* Columns 1, 2, 3: Service Categories */}
+          {megaMenuData.categories.map((col, idx) => (
+            <div
+              key={col.title}
+              className={`flex flex-col justify-between ${
+                idx < 3 ? "lg:border-r lg:border-white/10 lg:pr-8 xl:pr-10" : ""
               }`}
             >
-              {/* Category Header */}
-              <div className="flex items-center gap-2 pb-2 border-b border-white/10">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
-                <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#38BDF8]">
-                  {cat.title}
-                </h3>
-              </div>
+              <div>
+                {/* Clean Muted Category Eyebrow matching Reference */}
+                <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-500 font-semibold mb-5 sm:mb-6 select-none">
+                  {col.title}
+                </div>
 
-              {/* Category Links */}
-              <div className="flex flex-col gap-3">
-                {cat.items.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      key={item.title}
-                      href={item.href}
-                      onClick={onClose}
-                      className="group p-2.5 rounded-xl hover:bg-white/[0.06] border border-transparent hover:border-white/10 transition-all duration-200 flex items-start gap-3 focus-visible:ring-2 focus-visible:ring-[#38BDF8] outline-none"
-                    >
-                      <div className="p-2 rounded-lg bg-white/5 group-hover:bg-[#38BDF8]/15 text-white/70 group-hover:text-[#38BDF8] border border-white/10 transition-all duration-200 shrink-0 mt-0.5">
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="text-sm font-semibold text-white group-hover:text-[#38BDF8] transition-colors flex items-center justify-between">
-                          <span>{item.title}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#38BDF8]" />
+                {/* Service Entries matching Reference (No cards, open spacious rows) */}
+                <div className="space-y-4 sm:space-y-5">
+                  {col.items.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.title}
+                        href={item.href}
+                        onClick={onClose}
+                        className="group flex items-start gap-3.5 py-1.5 transition-colors duration-150 outline-none focus-visible:ring-1 focus-visible:ring-white rounded-md"
+                      >
+                        <div className="shrink-0 mt-0.5 text-neutral-400 group-hover:text-white transition-colors duration-150">
+                          <Icon className="w-4 h-4 stroke-[1.75]" />
                         </div>
-                        <p className="text-xs text-white/60 line-clamp-2 mt-0.5 leading-relaxed font-normal">
-                          {item.description}
-                        </p>
-                      </div>
-                    </Link>
-                  );
-                })}
+                        <div className="min-w-0 flex-1">
+                          <div className="text-sm sm:text-[15px] font-bold text-white group-hover:text-neutral-200 transition-colors tracking-tight">
+                            {item.title}
+                          </div>
+                          <p className="text-xs text-neutral-400 font-normal leading-relaxed mt-0.5">
+                            {item.description}
+                          </p>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
               </div>
-            </motion.div>
+            </div>
           ))}
 
-          {/* Column 4: Featured Service Cards */}
-          <motion.div variants={itemVariants} className="flex flex-col gap-4">
-            {/* Category Header */}
-            <div className="flex items-center gap-2 pb-2 border-b border-white/10">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
-              <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#38BDF8]">
-                Featured Offerings
-              </h3>
-            </div>
+          {/* Column 4: Narrower Right-Side Promotional Panel (~21-22% width) */}
+          <div className="flex flex-col justify-between gap-5 h-full pt-4 lg:pt-0">
+            
+            {/* Card A: Design Subscription (Dark base with cosmic purple/blue gradient) */}
+            <Link
+              href={megaMenuData.promotionalCards[0].href}
+              onClick={onClose}
+              className="rounded-[22px] p-5 sm:p-6 text-white relative overflow-hidden flex flex-col justify-between min-h-[175px] border border-purple-500/25 group hover:border-purple-500/50 transition-all duration-300 shadow-xl focus-visible:ring-2 focus-visible:ring-purple-400 outline-none"
+              style={{
+                background:
+                  "radial-gradient(ellipse at 85% 20%, rgba(168, 85, 247, 0.45) 0%, rgba(99, 102, 241, 0.35) 40%, rgba(15, 12, 41, 0.95) 75%, #0B081E 100%)",
+                boxShadow: "inset 0 0 50px rgba(168, 85, 247, 0.2)",
+              }}
+            >
+              {/* Subtle Glowing Radial Layer */}
+              <div
+                className="absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(168,85,247,0.25)_0%,transparent_65%)] pointer-events-none"
+                aria-hidden="true"
+              />
 
-            {/* Stacked Cards */}
-            <div className="flex flex-col gap-3">
-              {megaMenuData.featuredCards.map((card) => {
-                const CardIcon = card.icon;
-                return (
-                  <Link
-                    key={card.title}
-                    href={card.href}
-                    onClick={onClose}
-                    className="group relative p-4 rounded-xl bg-gradient-to-br from-white/[0.05] to-white/[0.02] hover:from-white/[0.09] hover:to-[#38BDF8]/[0.08] border border-white/10 hover:border-[#38BDF8]/40 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-lg focus-visible:ring-2 focus-visible:ring-[#38BDF8] outline-none"
-                  >
-                    {/* Background tech accent pattern */}
-                    <div className="absolute top-0 right-0 -mt-2 -mr-2 w-20 h-20 bg-radial from-[#38BDF8]/10 to-transparent rounded-full blur-xl group-hover:scale-125 transition-transform pointer-events-none" />
+              <div className="relative z-10">
+                <div className="flex items-center justify-between mb-1.5">
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-sm sm:text-base font-bold text-white tracking-tight">
+                      {megaMenuData.promotionalCards[0].title}
+                    </h4>
+                    {megaMenuData.promotionalCards[0].badge && (
+                      <span className="text-[10px] font-mono font-bold text-[#38BDF8] uppercase tracking-wider">
+                        {megaMenuData.promotionalCards[0].badge}
+                      </span>
+                    )}
+                  </div>
+                  {/* Glowing 3D White/Silver Sphere */}
+                  <div
+                    className="w-7 h-7 rounded-full shrink-0 relative overflow-hidden"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 35% 35%, #FFFFFF 0%, #E2E8F0 45%, #64748B 85%, #334155 100%)",
+                      boxShadow:
+                        "inset -1px -1px 3px rgba(0,0,0,0.5), inset 1px 1px 3px rgba(255,255,255,0.9), 0 2px 8px rgba(255,255,255,0.25)",
+                    }}
+                    aria-hidden="true"
+                  />
+                </div>
+                <p className="text-xs text-neutral-300 font-normal leading-relaxed my-2 max-w-[220px]">
+                  {megaMenuData.promotionalCards[0].description}
+                </p>
+              </div>
 
-                    <div>
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-[10px] uppercase font-mono tracking-wider font-semibold text-[#38BDF8] bg-[#38BDF8]/10 px-2 py-0.5 rounded-md border border-[#38BDF8]/20">
-                          {card.badge}
-                        </span>
-                        <div className="p-1.5 rounded-md bg-white/5 text-white/80 group-hover:text-[#38BDF8] transition-colors">
-                          <CardIcon className="w-3.5 h-3.5" />
-                        </div>
-                      </div>
-                      <h4 className="text-sm font-semibold text-white group-hover:text-[#38BDF8] transition-colors">
-                        {card.title}
-                      </h4>
-                      <p className="text-xs text-white/60 mt-1 leading-relaxed">
-                        {card.description}
-                      </p>
-                    </div>
+              <div className="relative z-10 mt-3 pt-2">
+                <div className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-none">
+                  {megaMenuData.promotionalCards[0].price}
+                </div>
+                <div className="text-[11px] font-medium text-sky-300 mt-1">
+                  {megaMenuData.promotionalCards[0].priceQualifier}
+                </div>
+              </div>
+            </Link>
 
-                    <div className="mt-3 pt-2 border-t border-white/10 flex items-center gap-1.5 text-xs font-medium text-[#38BDF8]">
-                      <span>{card.ctaText}</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </motion.div>
+            {/* Card B: Custom Project (Contrasting crisp white surface) */}
+            <Link
+              href={megaMenuData.promotionalCards[1].href}
+              onClick={onClose}
+              className="rounded-[22px] p-5 sm:p-6 bg-white text-neutral-950 relative overflow-hidden flex flex-col justify-between min-h-[175px] border border-neutral-200 group hover:border-neutral-400 transition-all duration-300 shadow-xl focus-visible:ring-2 focus-visible:ring-neutral-900 outline-none"
+            >
+              <div className="relative z-10">
+                <div className="flex items-center justify-between mb-1.5">
+                  <h4 className="text-sm sm:text-base font-bold text-neutral-950 tracking-tight">
+                    {megaMenuData.promotionalCards[1].title}
+                  </h4>
+                  {/* Metallic 3D Graphite Sphere */}
+                  <div
+                    className="w-7 h-7 rounded-full shrink-0 relative overflow-hidden"
+                    style={{
+                      background:
+                        "radial-gradient(circle at 35% 35%, #FFFFFF 0%, #D4D4D8 45%, #52525B 90%, #27272A 100%)",
+                      boxShadow:
+                        "inset -1px -1px 3px rgba(0,0,0,0.6), inset 1px 1px 3px rgba(255,255,255,0.9), 0 2px 6px rgba(0,0,0,0.2)",
+                    }}
+                    aria-hidden="true"
+                  />
+                </div>
+                <p className="text-xs text-neutral-600 font-normal leading-relaxed my-2 max-w-[220px]">
+                  {megaMenuData.promotionalCards[1].description}
+                </p>
+              </div>
+
+              <div className="relative z-10 mt-3 pt-2">
+                <div className="text-2xl sm:text-3xl font-extrabold text-neutral-950 tracking-tight leading-none">
+                  {megaMenuData.promotionalCards[1].price}
+                </div>
+                <div className="text-[11px] font-medium text-neutral-400 mt-1">
+                  {megaMenuData.promotionalCards[1].priceQualifier}
+                </div>
+              </div>
+            </Link>
+
+          </div>
+
         </div>
       </div>
 
-      {/* Bottom CTA Bar */}
-      <motion.div
-        variants={itemVariants}
-        className="w-full border-t border-white/10 bg-white/[0.02] backdrop-blur-md relative z-10"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          {/* Left Side: Explore All Services */}
+      {/* Full-Width Bottom Action Bar matching Reference */}
+      <div className="w-full bg-[#0D0D11] border-t border-white/10 py-4 sm:py-5">
+        <div className="w-full max-w-[1536px] mx-auto px-6 sm:px-10 lg:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          
+          {/* Left Action Button: Explore All Services */}
           <Link
             href={megaMenuData.bottomCTA.exploreAllHref}
             onClick={onClose}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-[#38BDF8] text-white hover:text-black font-medium text-xs tracking-wide transition-all duration-300 border border-white/15 hover:border-[#38BDF8] group focus-visible:ring-2 focus-visible:ring-[#38BDF8] outline-none shadow-md"
+            className="inline-flex items-center gap-3.5 pl-2 pr-5 py-2.5 rounded-full bg-[#E5E5EA] hover:bg-white text-black font-bold text-xs sm:text-sm transition-all duration-200 shadow-sm group outline-none focus-visible:ring-2 focus-visible:ring-white shrink-0 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] motion-reduce:hover:translate-y-0"
           >
+            <span className="w-7 h-7 rounded-md bg-black text-white flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform duration-200">
+              <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
+            </span>
             <span>{megaMenuData.bottomCTA.exploreAllLabel}</span>
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
           </Link>
 
-          {/* Right Side: Contact / Solution help */}
-          <div className="flex flex-col sm:flex-row items-center sm:items-end md:items-center gap-1 sm:gap-3 text-center sm:text-right">
-            <div>
-              <span className="text-xs font-semibold text-white block sm:inline">
-                {megaMenuData.bottomCTA.helpHeading}
-              </span>{" "}
-              <span className="text-xs text-white/60 hidden md:inline">
-                {megaMenuData.bottomCTA.helpText}
-              </span>
-            </div>
-            <Link
-              href={megaMenuData.bottomCTA.contactHref}
-              onClick={onClose}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#38BDF8] hover:text-white hover:underline transition-colors focus-visible:ring-2 focus-visible:ring-[#38BDF8] rounded px-1 py-0.5"
-            >
-              <span>{megaMenuData.bottomCTA.contactLabel}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+          {/* Right Supporting Messaging matching Reference */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2.5 text-xs sm:text-sm">
+            <span className="font-bold text-white">
+              {megaMenuData.bottomCTA.helpHeading}
+            </span>
+            <span className="text-neutral-400">
+              <span className="font-semibold text-white">Tell us</span> what you&apos;re building and we&apos;ll recommend the right approach.
+            </span>
           </div>
+
         </div>
-      </motion.div>
+      </div>
     </motion.div>
   );
 };

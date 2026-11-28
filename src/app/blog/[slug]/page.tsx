@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { blogData } from "@/content/blog";
 import { TextRollButton } from "@/components/ui/TextRollButton";
-import { PlaceholderBadge } from "@/components/ui/PlaceholderBadge";
 import { MarkdownRenderer } from "@/components/ui/MarkdownRenderer";
 import { ArrowLeft, Clock, Calendar, User } from "lucide-react";
 
@@ -40,11 +39,10 @@ export default async function BlogPostDetailPage({ params }: { params: Promise<{
           <span>Back to All Insights</span>
         </Link>
 
-        <div className="flex items-center gap-3 mb-4">
-          <span className="px-3 py-1 rounded-full text-xs font-mono bg-[#38BDF8]/20 text-[#38BDF8] border border-[#38BDF8]/30">
-            {post.category}
-          </span>
-          {post.isPlaceholder && <PlaceholderBadge label="STUDIO INSIGHT" />}
+        <div className="flex items-center gap-2.5 mb-4 text-xs font-mono text-[#38BDF8] uppercase tracking-wider">
+          <span className="font-semibold">{post.category}</span>
+          <span className="text-white/30">•</span>
+          <span className="text-white/60">Studio Perspective</span>
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-semibold text-white tracking-tight leading-tight mb-6">

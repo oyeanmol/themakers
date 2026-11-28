@@ -19,7 +19,7 @@ export default function ErrorBoundary({
   return (
     <div className="min-h-screen bg-[#050505] text-white flex items-center justify-center px-4 sm:px-6 lg:px-8 py-24">
       <div className="max-w-lg w-full text-center space-y-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 text-xs font-mono uppercase tracking-wider">
+        <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-red-400 font-semibold">
           <AlertTriangle className="w-3.5 h-3.5" />
           System Resilience Boundary
         </div>

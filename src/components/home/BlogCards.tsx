@@ -4,7 +4,6 @@ import React from "react";
 import Link from "next/link";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { blogData } from "@/content/blog";
-import { PlaceholderBadge } from "@/components/ui/PlaceholderBadge";
 import { Reveal } from "@/components/ui/Reveal";
 import { ArrowUpRight, Clock } from "lucide-react";
 
@@ -37,9 +36,8 @@ export const BlogCards: React.FC = () => {
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-4 text-xs font-mono text-white/50">
-                  <span>{post.category}</span>
+                  <span className="text-[#38BDF8] font-semibold">{post.category}</span>
                   <div className="flex items-center gap-2">
-                    {post.isPlaceholder && <PlaceholderBadge label="STUDIO INSIGHT" />}
                     <span className="flex items-center gap-1">
                       <Clock className="w-3 h-3" />
                       {post.readTime}

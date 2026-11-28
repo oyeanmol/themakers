@@ -56,14 +56,12 @@ export const ServicesGrid: React.FC = () => {
                           <p className="text-base sm:text-lg text-neutral-600 leading-relaxed mb-6 font-normal">
                             {svc.fullDesc}
                           </p>
-                          <div className="flex flex-wrap gap-2">
-                            {svc.tags.map((tag) => (
-                              <span
-                                key={tag}
-                                className="px-3.5 py-1 rounded-full text-xs font-mono bg-black/5 border border-black/10 text-neutral-700"
-                              >
-                                {tag}
-                              </span>
+                          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-neutral-600">
+                            {svc.tags.map((tag, tIdx) => (
+                              <React.Fragment key={tag}>
+                                <span>{tag}</span>
+                                {tIdx < svc.tags.length - 1 && <span className="text-neutral-300">/</span>}
+                              </React.Fragment>
                             ))}
                           </div>
                         </div>

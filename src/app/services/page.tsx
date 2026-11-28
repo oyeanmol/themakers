@@ -29,8 +29,8 @@ export default function ServicesPage() {
               <div>
                 <div className="flex items-center justify-between mb-6">
                   <span className="text-xl font-mono font-bold text-[#38BDF8]">{svc.number}</span>
-                  <span className="px-3 py-1 rounded-full text-xs font-mono bg-white/5 border border-white/10 text-white/70">
-                    {svc.tags.length} Sub-Services
+                  <span className="text-xs font-mono text-white/60">
+                    {svc.tags.length} Capabilities
                   </span>
                 </div>
                 <h2 className="text-2xl font-semibold text-white group-hover:text-[#38BDF8] transition-colors mb-3">
@@ -40,14 +40,12 @@ export default function ServicesPage() {
                   {svc.shortDesc}
                 </p>
 
-                <div className="flex flex-wrap gap-2 mb-8">
-                  {svc.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-1 rounded-full text-xs font-mono bg-white/5 border border-white/10 text-white/70"
-                    >
-                      {tag}
-                    </span>
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-8 text-xs font-mono text-white/60">
+                  {svc.tags.map((tag, tIdx) => (
+                    <React.Fragment key={tag}>
+                      <span>{tag}</span>
+                      {tIdx < svc.tags.length - 1 && <span className="text-white/20">/</span>}
+                    </React.Fragment>
                   ))}
                 </div>
               </div>

@@ -2,22 +2,27 @@ import { MetadataRoute } from "next";
 import { servicesData } from "@/content/services";
 import { worksData } from "@/content/works";
 import { blogData } from "@/content/blog";
+import { siteConfig } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://themakers.studio";
+  const baseUrl = siteConfig.websiteUrl;
 
   const staticRoutes = [
     "",
     "/services",
     "/works",
+    "/showcase",
     "/process",
     "/pricing",
     "/about",
+    "/deck",
     "/faq",
     "/blog",
     "/contact",
     "/legal/terms",
     "/legal/privacy",
+    "/legal/refund-cancellation",
+    "/legal/service-agreement",
     "/legal/cookie-policy",
   ].map((route) => ({
     url: `${baseUrl}${route}`,

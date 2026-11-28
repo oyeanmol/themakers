@@ -1,7 +1,6 @@
 import React from "react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { TextRollButton } from "@/components/ui/TextRollButton";
-import { siteConfig } from "@/content/site";
 import { ShieldCheck, Zap, HeartHandshake } from "lucide-react";
 
 export const metadata = {
@@ -52,14 +51,14 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* Studio Location Card */}
+        {/* Studio Global Delivery Card */}
         <div className="glass-panel p-8 md:p-12 rounded-2xl border border-white/10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           <div className="md:col-span-8">
             <h2 className="text-3xl font-semibold text-white mb-4">
-              Based in {siteConfig.location.city}, {siteConfig.location.country}
+              Built for Ambitious Brands Worldwide
             </h2>
             <p className="text-base text-white/70 leading-relaxed max-w-xl">
-              Operating globally to deliver world-class digital products and visual brand identity systems for startups and scaling businesses.
+              Operating as a remote-first studio delivering high-speed web platforms, modern UI systems, and tailored digital experiences for founders and businesses worldwide.
             </p>
           </div>
           <div className="md:col-span-4 text-left md:text-right">

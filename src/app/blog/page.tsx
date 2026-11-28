@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import { blogData } from "@/content/blog";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { PlaceholderBadge } from "@/components/ui/PlaceholderBadge";
 import { Clock } from "lucide-react";
 
 export const metadata = {
@@ -15,7 +14,7 @@ export default function BlogPage() {
     <div className="pt-32 pb-24 bg-[#050505] min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="STUDIO INSIGHTS"
+          eyebrow="Studio Insights"
           title="Articles, Strategy & Tech Notes"
           subtitle="Perspectives on building high-performance web applications, design systems, and AI workflows."
         />
@@ -29,9 +28,8 @@ export default function BlogPage() {
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4 text-xs font-mono text-white/50">
-                  <span>{post.category}</span>
+                  <span className="text-[#38BDF8] font-semibold">{post.category}</span>
                   <div className="flex items-center gap-2">
-                    {post.isPlaceholder && <PlaceholderBadge label="STUDIO INSIGHT" />}
                     <span className="flex items-center gap-1">
                       <Clock className="w-3 h-3" />
                       {post.readTime}

@@ -5,15 +5,15 @@ import { Marquee } from "@/components/ui/Marquee";
 
 export const SkillsMarquee: React.FC = () => {
   const keywords = [
-    "NEXT.JS 14",
+    "NEXT.JS APP ROUTER",
     "REACT NATIVE",
     "TYPESCRIPT",
     "TAILWIND CSS",
+    "GSAP MOTION",
     "FRAMER MOTION",
     "FIGMA UI/UX",
-    "LLM API AUTOMATION",
-    "STRIPE INTEGRATION",
-    "HEADLESS CMS",
+    "LLM API WORKFLOWS",
+    "TURBOPACK",
     "ACCESSIBILITY WCAG AA",
     "BRAND IDENTITY",
   ];

@@ -8,7 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export const ComparisonTable: React.FC = () => {
   return (
     <section className="py-24 md:py-32 bg-[#050505] border-b border-white/10 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-hidden">
         <SectionHeader
           eyebrow="TRANSPARENT EVALUATION"
           title="Why Work With TheMakers?"
@@ -16,8 +16,9 @@ export const ComparisonTable: React.FC = () => {
           centered
         />
 
-        <Reveal className="overflow-x-auto pb-4">
-          <table className="w-full text-left border-collapse min-w-[700px]">
+        <Reveal className="w-full max-w-full">
+          <div className="w-full max-w-full overflow-x-auto pb-4" style={{ maxWidth: "100%", overflowX: "auto" }}>
+            <table className="w-full text-left border-collapse min-w-[700px]">
             <thead>
               <tr className="border-b border-white/10 text-xs font-mono uppercase text-white/50">
                 <th className="py-4 px-4 font-normal">Feature / Dimension</th>
@@ -44,7 +45,8 @@ export const ComparisonTable: React.FC = () => {
               ))}
             </tbody>
           </table>
-        </Reveal>
+        </div>
+      </Reveal>
       </div>
     </section>
   );

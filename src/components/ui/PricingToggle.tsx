@@ -1,53 +1,57 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
-import { BillingCycle } from "@/content/pricing";
+import { CareBillingCycle } from "@/content/pricing";
 
 interface PricingToggleProps {
-  cycle: BillingCycle;
-  onChange: (cycle: BillingCycle) => void;
+  cycle: CareBillingCycle;
+  onChange: (cycle: CareBillingCycle) => void;
+  theme?: "light" | "dark";
 }
 
-export const PricingToggle: React.FC<PricingToggleProps> = ({ cycle, onChange }) => {
-  const cycles: { id: BillingCycle; label: string; badge?: string }[] = [
+export const PricingToggle: React.FC<PricingToggleProps> = ({
+  cycle,
+  onChange,
+  theme = "light",
+}) => {
+  const cycles: { id: CareBillingCycle; label: string }[] = [
     { id: "monthly", label: "Monthly" },
-    { id: "quarterly", label: "Quarterly", badge: "-10%" },
-    { id: "yearly", label: "Yearly", badge: "2 Months Free" },
+    { id: "quarterly", label: "Quarterly" },
   ];
 
+  const isLight = theme === "light";
+
   return (
-    <div className="inline-flex items-center p-1 sm:p-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md relative select-none max-w-full">
+    <div
+      role="tablist"
+      aria-label="Billing frequency"
+      className={`inline-flex items-center p-1 sm:p-1.5 rounded-full relative select-none max-w-full ${
+        isLight
+          ? "bg-[#F4F4F6] border border-neutral-200 shadow-inner"
+          : "bg-white/10 border border-white/15 backdrop-blur-md"
+      }`}
+    >
       {cycles.map((item) => {
         const isActive = cycle === item.id;
         return (
           <button
             key={item.id}
+            role="tab"
+            id={`billing-tab-${item.id}`}
+            aria-selected={isActive}
+            type="button"
             onClick={() => onChange(item.id)}
-            className={`relative z-10 px-3 sm:px-5 py-1.5 sm:py-2.5 rounded-full text-[11px] sm:text-xs md:text-sm font-medium transition-colors flex items-center gap-1.5 sm:gap-2 focus-visible:ring-2 focus-visible:ring-[#38BDF8] ${
-              isActive ? "text-black font-semibold" : "text-white/70 hover:text-white"
+            className={`relative px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer ${
+              isActive
+                ? isLight
+                  ? "bg-white text-neutral-950 shadow-sm border border-neutral-200/80"
+                  : "bg-white text-neutral-950 shadow-md"
+                : isLight
+                ? "text-neutral-600 hover:text-neutral-950"
+                : "text-white/70 hover:text-white"
             }`}
           >
-            {/* Active Pill Layout Animation */}
-            {isActive && (
-              <motion.div
-                layoutId="pricingCyclePill"
-                className="absolute inset-0 bg-white rounded-full shadow-lg z-[-1]"
-                transition={{ type: "spring", stiffness: 300, damping: 25 }}
-              />
-            )}
             <span>{item.label}</span>
-            {item.badge && (
-              <span
-                className={`px-1.5 py-0.5 sm:px-2 rounded-full text-[9px] sm:text-[10px] font-bold ${
-                  isActive
-                    ? "bg-black/10 text-black"
-                    : "bg-[#38BDF8]/20 text-[#38BDF8]"
-                }`}
-              >
-                {item.badge}
-              </span>
-            )}
           </button>
         );
       })}

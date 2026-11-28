@@ -1,66 +1,69 @@
-export interface TestimonialItem {
+export interface VerifiedTestimonial {
   id: string;
-  name: string;
-  role: string;
+  authorName: string;
+  authorRole: string;
   company: string;
   quote: string;
-  avatarInitials: string;
-  isPlaceholder: boolean;
+  verifiedDate: string;
+  projectSlug?: string;
+  avatarUrl?: string;
+  verifiedSourceUrl?: string;
 }
 
-export const testimonialsData: TestimonialItem[] = [
+export interface ClientCommitment {
+  id: string;
+  title: string;
+  description: string;
+  metric?: string;
+  iconName: string;
+}
+
+// Production rule: No fabricated social proof or placeholder client quotes.
+// Only genuinely provided and authorized testimonials are published here.
+export const verifiedTestimonials: VerifiedTestimonial[] = [];
+
+// Professional alternative: "What You Can Expect When Working With TheMakers"
+export const clientCommitments: ClientCommitment[] = [
   {
-    id: "test-1",
-    name: "Aarav Sharma",
-    role: "Founder & CEO",
-    company: "Nexus Labs",
-    quote: "TheMakers transformed our initial SaaS concept into a sleek, functional product in under 6 weeks. Their communication and attention to detail are top tier.",
-    avatarInitials: "AS",
-    isPlaceholder: true,
+    id: "direct-collaboration",
+    title: "Direct Senior Engineering",
+    description: "You partner directly with the developers and designers building your platform. Zero junior account managers or game of telephone.",
+    metric: "Direct Access",
+    iconName: "Users",
   },
   {
-    id: "test-2",
-    name: "Rhea Kapoor",
-    role: "Head of Product",
-    company: "Verve Mobility",
-    quote: "Partnering with TheMakers felt like extending our internal team with senior designers. The Figma component library they delivered was impeccable.",
-    avatarInitials: "RK",
-    isPlaceholder: true,
+    id: "fixed-scope",
+    title: "Documented Scope & Pricing",
+    description: "Every page count, deliverable, revision round, and timeline milestone is itemized in writing before payment. Zero surprise fees.",
+    metric: "100% Transparent",
+    iconName: "FileCheck2",
   },
   {
-    id: "test-3",
-    name: "Vikram Mehta",
-    role: "Co-Founder",
-    company: "CloudPulse",
-    quote: "Fast turnaround times without compromising on visual quality. They simplified our complex data dashboard UX immensely.",
-    avatarInitials: "VM",
-    isPlaceholder: true,
+    id: "code-ownership",
+    title: "Complete Code & Asset Ownership",
+    description: "You own all Figma design files, GitHub code repositories, and credentials upon launch. Zero proprietary lock-in or recurring hostage fees.",
+    metric: "Full IP Transfer",
+    iconName: "ShieldCheck",
   },
   {
-    id: "test-4",
-    name: "Ananya Patel",
-    role: "Marketing Director",
-    company: "Starlight Commerce",
-    quote: "Our new landing page performance jumped to 99 on Lighthouse, and our conversion rate improved significantly within weeks of launching.",
-    avatarInitials: "AP",
-    isPlaceholder: true,
+    id: "speed-standards",
+    title: "Sub-Second Speed Target",
+    description: "Clean Next.js App Router engineering targeting 95+ mobile performance, semantic HTML5, and automated responsive optimization.",
+    metric: "95+ Lighthouse Target",
+    iconName: "Zap",
   },
   {
-    id: "test-5",
-    name: "Siddharth Verma",
-    role: "CTO",
-    company: "AutomateFlow",
-    quote: "The AI workflow automation they implemented eliminated hours of manual ticket routing every day. Highly recommended for modern tech teams.",
-    avatarInitials: "SV",
-    isPlaceholder: true,
+    id: "turnaround-clarity",
+    title: "Defined Delivery Milestones",
+    description: "From 48-hour turnkey express delivery on eligible one-page sites to structured 2-week sprint releases on custom platforms.",
+    metric: "Fast & Accountable",
+    iconName: "Clock",
   },
   {
-    id: "test-6",
-    name: "Devina Roy",
-    role: "Brand Strategist",
-    company: "Kira Design Co",
-    quote: "The brand identity system delivered by TheMakers gave us a consistent visual voice across all our digital touchpoints.",
-    avatarInitials: "DR",
-    isPlaceholder: true,
+    id: "handover-support",
+    title: "Handover & Post-Launch Warranty",
+    description: "Production domain DNS setup, SSL configuration, full video walkthrough for content updates, and post-launch bug warranty included.",
+    metric: "Warranty Included",
+    iconName: "CheckCircle2",
   },
 ];

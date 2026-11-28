@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <div className="min-h-screen bg-[#050505] text-white flex items-center justify-center px-4 sm:px-6 lg:px-8 py-24">
       <div className="max-w-xl w-full text-center space-y-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38BDF8]/10 text-[#38BDF8] border border-[#38BDF8]/20 text-xs font-mono uppercase tracking-wider">
+        <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#38BDF8] font-semibold">
           <span className="w-2 h-2 rounded-full bg-[#38BDF8] animate-pulse" />
           Error 404 — Route Not Located
         </div>

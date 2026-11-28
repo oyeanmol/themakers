@@ -66,14 +66,12 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           <h2 className="text-xs font-mono uppercase tracking-wider text-white/50 mb-4">
             Technologies & Frameworks Included
           </h2>
-          <div className="flex flex-wrap gap-2">
-            {svc.tags.map((tag) => (
-              <span
-                key={tag}
-                className="px-3.5 py-1.5 rounded-full text-xs font-mono bg-white/5 border border-white/10 text-white/80"
-              >
-                {tag}
-              </span>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-mono text-white/70">
+            {svc.tags.map((tag, tIdx) => (
+              <React.Fragment key={tag}>
+                <span>{tag}</span>
+                {tIdx < svc.tags.length - 1 && <span className="text-white/25">/</span>}
+              </React.Fragment>
             ))}
           </div>
         </div>

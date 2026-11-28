@@ -40,5 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# qa frame dumps
-qa/recordings/
+# qa frame dumps and test artifacts
+qa/
+test-results/

@@ -6,7 +6,6 @@ import { ServicesGrid } from "@/components/home/ServicesGrid";
 import { SelectedWorks } from "@/components/home/SelectedWorks";
 import { ProcessQueueMockup } from "@/components/home/ProcessQueueMockup";
 import { ComparisonTable } from "@/components/home/ComparisonTable";
-import { BentoGrid } from "@/components/home/BentoGrid";
 import { SkillsMarquee } from "@/components/home/SkillsMarquee";
 import { TestimonialsCarousel } from "@/components/home/TestimonialsCarousel";
 import { PricingSection } from "@/components/home/PricingSection";
@@ -38,10 +37,7 @@ export default function Home() {
       {/* 9. Comparison Table */}
       <ComparisonTable />
 
-      {/* 10. Bento Grid of Strengths */}
-      <BentoGrid />
-
-      {/* 11. Skills Keyword Marquee */}
+      {/* 10. Skills Keyword Marquee */}
       <SkillsMarquee />
 
       {/* 12. Testimonials Carousel */}

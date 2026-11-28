@@ -2,7 +2,12 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { scrollRevealChildVariants } from "@/lib/motion-variants";
+import { 
+  scrollRevealChildVariants, 
+  textHeadingRevealVariants, 
+  textParagraphRevealVariants, 
+  textLabelRevealVariants 
+} from "@/lib/motion-variants";
 
 interface SectionHeaderProps {
   eyebrow?: string;
@@ -31,38 +36,36 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       } ${className}`}
     >
       {eyebrow && (
-        <div
-          className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider mb-4 font-semibold ${
+        <motion.div
+          variants={textLabelRevealVariants}
+          className={`text-xs uppercase tracking-wider mb-3 font-semibold ${
             isLight
-              ? "bg-[#0284C7]/10 text-[#0369A1] border border-[#0284C7]/25"
-              : "bg-[#38BDF8]/10 text-[#38BDF8] border border-[#38BDF8]/20"
+              ? "text-[#0369A1]"
+              : "text-[#38BDF8]"
           }`}
         >
-          <span
-            className={`w-1.5 h-1.5 rounded-full ${
-              isLight ? "bg-[#0284C7]" : "bg-[#38BDF8]"
-            }`}
-          />
           <span>{eyebrow}</span>
-        </div>
+        </motion.div>
       )}
 
-      <h2
+      <motion.h2
+        variants={textHeadingRevealVariants}
         className={`text-3xl md:text-5xl font-semibold tracking-tight leading-[1.15] mb-4 ${
           isLight ? "text-[#0F172A]" : "text-white"
         }`}
       >
         {title}
-      </h2>
+      </motion.h2>
 
       {subtitle && (
-        <p
+        <motion.p
+          variants={textParagraphRevealVariants}
           className={`text-base md:text-lg leading-relaxed font-normal ${
             isLight ? "text-[#334155]" : "text-white/70"
           }`}
         >
           {subtitle}
-        </p>
+        </motion.p>
       )}
     </motion.div>
   );

@@ -3,8 +3,10 @@ import path from "path";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  experimental: {
+    agentUpgrade: "security",
+    cpus: 1,
+  },
   outputFileTracingRoot: path.resolve(__dirname),
   turbopack: {
     root: path.resolve(__dirname),
