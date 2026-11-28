@@ -1,11 +1,15 @@
 import React from "react";
+import type { Metadata } from "next";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { TextRollButton } from "@/components/ui/TextRollButton";
 import { ShieldCheck, Zap, HeartHandshake } from "lucide-react";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "About TheMakers Studio",
   description: "Learn about TheMakers, a modern Creative + Technology Studio based in Jaipur, India helping startups turn ideas into digital identities.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 export default function AboutPage() {

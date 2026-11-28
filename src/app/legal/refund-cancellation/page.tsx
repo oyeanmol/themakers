@@ -1,10 +1,14 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/content/site";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Refund and Cancellation Policy",
   description: "Clear refund and cancellation policies for web development projects and retainers with TheMakers Studio.",
+  alternates: {
+    canonical: "/legal/refund-cancellation",
+  },
 };
 
 export default function RefundCancellationPage() {

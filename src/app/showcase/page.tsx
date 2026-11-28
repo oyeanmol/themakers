@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { worksData } from "@/content/works";
@@ -6,9 +7,12 @@ import { CodedProjectMockup } from "@/components/visuals/CodedProjectMockup";
 import { TextRollButton } from "@/components/ui/TextRollButton";
 import { ArrowUpRight, Sparkles, Layers, ShieldCheck } from "lucide-react";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Visual Showcase & Design Gallery",
   description: "Explore TheMakers visual showcase of Next.js web applications, e-commerce storefronts, and brand systems.",
+  alternates: {
+    canonical: "/showcase",
+  },
 };
 
 export default function ShowcasePage() {

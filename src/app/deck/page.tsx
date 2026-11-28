@@ -1,11 +1,15 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Download, CheckCircle2 } from "lucide-react";
 import { siteConfig } from "@/content/site";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Studio Deck — Capabilities & Operating Model",
   description: "Download and explore TheMakers Studio Deck: Our creative vision, engineering architecture, and engagement models for ambitious digital brands.",
+  alternates: {
+    canonical: "/deck",
+  },
 };
 
 export default function StudioDeckPage() {

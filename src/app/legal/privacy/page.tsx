@@ -1,10 +1,14 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/content/site";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "Privacy policy and data handling practices for TheMakers Studio.",
+  alternates: {
+    canonical: "/legal/privacy",
+  },
 };
 
 export default function PrivacyPage() {

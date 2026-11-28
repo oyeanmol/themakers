@@ -1,13 +1,17 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { servicesData } from "@/content/services";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { TextRollButton } from "@/components/ui/TextRollButton";
 import { ArrowUpRight } from "lucide-react";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Services & Capabilities",
   description: "Explore our 6 core design and development service offerings: Web Development, Mobile Apps, UI/UX Design, SaaS, AI Automation, and Brand Identity.",
+  alternates: {
+    canonical: "/services",
+  },
 };
 
 export default function ServicesPage() {

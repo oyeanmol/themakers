@@ -16,6 +16,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${svc.title} Services`,
     description: svc.shortDesc,
+    alternates: {
+      canonical: `/services/${slug}`,
+    },
   };
 }
 

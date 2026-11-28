@@ -1,12 +1,16 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { worksData } from "@/content/works";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { CodedProjectMockup } from "@/components/visuals/CodedProjectMockup";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Selected Works & Case Studies",
   description: "Browse featured projects built by TheMakers Studio across Web Development, Mobile Apps, SaaS Platforms, AI Automation, and Brand Identity.",
+  alternates: {
+    canonical: "/works",
+  },
 };
 
 export default function WorksPage() {

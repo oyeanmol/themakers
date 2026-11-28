@@ -1,10 +1,14 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/content/site";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Terms of Service",
   description: "Terms of Service and commercial policies for TheMakers Studio.",
+  alternates: {
+    canonical: "/legal/terms",
+  },
 };
 
 export default function TermsPage() {

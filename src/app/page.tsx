@@ -1,4 +1,6 @@
 import React from "react";
+import type { Metadata } from "next";
+import { siteConfig } from "@/content/site";
 import { HeroSection } from "@/components/home/HeroSection";
 import { HeroWall } from "@/components/home/HeroWall";
 import { StatementSection } from "@/components/home/StatementSection";
@@ -12,6 +14,14 @@ import { PricingSection } from "@/components/home/PricingSection";
 import { FAQSection } from "@/components/home/FAQSection";
 import { BlogCards } from "@/components/home/BlogCards";
 import { FinalCTA } from "@/components/home/FinalCTA";
+
+export const metadata: Metadata = {
+  title: `${siteConfig.name} — Creative + Technology Studio`,
+  description: siteConfig.heroDescription,
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function Home() {
   return (

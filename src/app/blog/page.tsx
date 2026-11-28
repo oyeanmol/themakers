@@ -1,12 +1,16 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { blogData } from "@/content/blog";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Clock } from "lucide-react";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Studio Insights & Articles",
   description: "Read articles and technical notes from TheMakers Studio on design strategy, web performance, and AI workflow automation.",
+  alternates: {
+    canonical: "/blog",
+  },
 };
 
 export default function BlogPage() {

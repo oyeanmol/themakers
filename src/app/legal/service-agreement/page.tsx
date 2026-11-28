@@ -1,10 +1,14 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/content/site";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Website Development & Service Scope Agreement",
   description: "Detailed deliverable specifications, revision governance, and express 48-hour delivery policy for TheMakers Studio.",
+  alternates: {
+    canonical: "/legal/service-agreement",
+  },
 };
 
 export default function ServiceAgreementPage() {

@@ -1,10 +1,14 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/content/site";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Cookie Policy",
   description: "Cookie policy and local storage practices for TheMakers Studio.",
+  alternates: {
+    canonical: "/legal/cookie-policy",
+  },
 };
 
 export default function CookiePolicyPage() {
